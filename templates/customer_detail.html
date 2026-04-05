@@ -1,0 +1,138 @@
+{% extends "layout.html" %}
+
+{% block title %}Customer Details - MIS Portal{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('customers') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Customers
+    </a>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif customer %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+            <i class="fas fa-user"></i> Customer Details
+        </h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <!-- Personal Information -->
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Personal Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Full Name</th>
+                                <td>{{ customer.fullName or customer.firstName + ' ' + customer.lastName }}</td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ customer.email }}</td>
+                            </tr>
+                            <tr>
+                                <th>Phone Number</th>
+                                <td>{{ customer.phoneNumber or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Date of Birth</th>
+                                <td>{{ customer.dob[:10] if customer.dob else 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Gender</th>
+                                <td>{{ customer.gender or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>National ID</th>
+                                <td>{{ customer.nationalId or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Address</th>
+                                <td>{{ customer.address or 'N/A' }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employment & Emergency Information -->
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Employment Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Occupation</th>
+                                <td>{{ customer.occupation or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Employer</th>
+                                <td>{{ customer.employer or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Preferred Hospital</th>
+                                <td>{{ customer.preferredHospital or 'N/A' }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Emergency Contact</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Contact Name</th>
+                                <td>{{ customer.emergencyContactName or 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Contact Phone</th>
+                                <td>{{ customer.emergencyContactPhone or 'N/A' }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Account Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Customer ID</th>
+                                <td><code>{{ customer.customerId }}</code></td>
+                            </tr>
+                            <tr>
+                                <th>User ID</th>
+                                <td><code>{{ customer.userId }}</code></td>
+                            </tr>
+                            <tr>
+                                <th>Created At</th>
+                                <td>{{ customer.createdAt[:19] if customer.createdAt else 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Updated At</th>
+                                <td>{{ customer.updatedAt[:19] if customer.updatedAt else 'N/A' }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">Customer not found.</div>
+{% endif %}
+{% endblock %}

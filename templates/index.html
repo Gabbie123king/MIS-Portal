@@ -1,0 +1,230 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - MIS Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Hero Section with Teal Gradient -->
+    <div class="hero-section text-center py-5 mb-5" style="background: linear-gradient(135deg, #0AD38F 0%, #09b87c 50%, #068f5e 100%); border-radius: 0 0 30px 30px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="hero-content text-white">
+                        <i class="fas fa-shield-alt fa-4x mb-3 opacity-75"></i>
+                        <h1 class="display-3 fw-bold mb-3">Welcome to MIS Portal</h1>
+                        <p class="lead mb-4">Your trusted partner for comprehensive insurance solutions</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a class="btn btn-light btn-lg px-4" href="{{ url_for('products') }}" style="color: #0AD38F;">
+                                <i class="fas fa-boxes me-2"></i>View Products
+                            </a>
+                            {% if not user %}
+                            <a class="btn btn-outline-light btn-lg px-4" href="{{ url_for('login') }}">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container mb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">Why Choose Us?</h2>
+            <p class="text-muted">We provide comprehensive insurance solutions tailored to your needs</p>
+            <div class="divider mx-auto"></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Comprehensive Coverage</h5>
+                        <p class="card-text text-muted">Get the best protection for your health, travel, and assets with our wide range of insurance products.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-clock fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">24/7 Support</h5>
+                        <p class="card-text text-muted">Our dedicated support team is available around the clock to assist you with any questions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-chart-line fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Easy Management</h5>
+                        <p class="card-text text-muted">Manage your policies, track claims, and access documents all in one convenient place.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section py-5 mb-5" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <div class="stat-card">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-users fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-0" style="color: #0AD38F;">1,000+</h2>
+                        <p class="text-muted">Happy Customers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <div class="stat-card">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-file-contract fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-0" style="color: #0AD38F;">500+</h2>
+                        <p class="text-muted">Active Policies</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <div class="stat-card">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-hand-holding-usd fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-0" style="color: #0AD38F;">100+</h2>
+                        <p class="text-muted">Claims Processed</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-star fa-3x" style="color: #0AD38F;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-0" style="color: #0AD38F;">4.8/5.0</h2>
+                        <p class="text-muted">Customer Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    {% if not user %}
+    <div class="container mb-5">
+        <div class="cta-section p-5 rounded-4 text-center" style="background: linear-gradient(135deg, #0AD38F 0%, #09b87c 50%, #068f5e 100%);">
+            <h2 class="fw-bold mb-3 text-white">Ready to Get Started?</h2>
+            <p class="lead mb-4 text-white opacity-90">Join thousands of satisfied customers who trust us for their insurance needs.</p>
+            <a href="{{ url_for('login') }}" class="btn btn-light btn-lg px-5" style="color: #0AD38F;">
+                <i class="fas fa-sign-in-alt me-2"></i>Login Now
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Custom animations and hover effects */
+    .hover-card, .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-card:hover, .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(10, 211, 143, 0.15) !important;
+    }
+
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .hover-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .stat-card {
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover .stat-icon {
+        transform: scale(1.1);
+    }
+
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x bottom;
+        opacity: 0.1;
+        pointer-events: none;
+    }
+
+    .divider {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #0AD38F, #09b87c);
+        margin: 20px auto;
+    }
+
+    .cta-section {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(10, 211, 143, 0.4);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(10, 211, 143, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(10, 211, 143, 0);
+        }
+    }
+
+    .product-card .badge {
+        background-color: rgba(10, 211, 143, 0.1) !important;
+        color: #0AD38F !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 2rem 0;
+        }
+
+        .hero-section h1 {
+            font-size: 2rem;
+        }
+
+        .stats-section .stat-card {
+            margin-bottom: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}

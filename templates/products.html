@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h3>Products</h3>
+
+{% if not products %}
+<div class="alert alert-info">No products found.</div>
+{% else %}
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Target Audience</th>
+            <th>Age Range</th>
+            <th>Premium Type</th>
+            <th>Premium Amount</th>
+            <th>Coverage Limit</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for p in products %}
+        <tr>
+            <td><strong>{{ p.name }}</strong></td>
+            <td><span class="badge bg-info">{{ p.type }}</span></td>
+            <td>{{ p.description[:50] }}{% if p.description|length > 50 %}...{% endif %}</td>
+            <td>{{ p.targetAudience }}</td>
+            <td>{{ p.minAge }} - {{ p.maxAge }}</td>
+            <td>{{ p.premiumType }}</td>
+            <td class="text-end">{{ "{:,.0f}".format(p.premiumAmount) }} MWK</td>
+            <td class="text-end">{{ "{:,.0f}".format(p.coverageLimits) }} MWK</td>
+            <td>
+                {% if p.isActive %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-danger">Inactive</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="btn-group btn-group-sm" role="group">
+                    <a href="{{ url_for('product_detail', product_id=p.productId) }}" class="btn btn-primary me-2">
+                        View
+                    </a>
+                    <a href="{{ url_for('product_edit', product_id=p.productId) }}" class="btn btn-warning">
+                        Edit
+                    </a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Enhanced Pagination with Page Size Selector -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div>
+        <span class="text-muted">
+            Showing {{ ((page-1) * page_size) + 1 }} -
+            {{ [page * page_size, total_products]|min }} of {{ total_products }} products
+        </span>
+    </div>
+
+    <div>
+        <nav>
+            <ul class="pagination mb-0">
+                <!-- First Page -->
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('products', page=1, page_size=page_size) }}">&laquo;</a>
+                </li>
+
+                <!-- Previous -->
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('products', page=page-1, page_size=page_size) }}">Previous</a>
+                </li>
+
+                <!-- Page numbers with ellipsis -->
+                {% for p in range(1, total_pages + 1) %}
+                {% if p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                <li class="page-item {% if page == p %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('products', page=p, page_size=page_size) }}">{{ p }}</a>
+                </li>
+                {% elif p == page - 3 or p == page + 3 %}
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                <!-- Next -->
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('products', page=page+1, page_size=page_size) }}">Next</a>
+                </li>
+
+                <!-- Last Page -->
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link"
+                       href="{{ url_for('products', page=total_pages, page_size=page_size) }}">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

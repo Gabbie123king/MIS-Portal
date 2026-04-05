@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+
+{% block title %}Policies - MIS Portal{% endblock %}
+
+{% block content %}
+<h3>Insurance Policies</h3>
+
+{% if not policies %}
+    <div class="alert alert-info">No policies found.</div>
+{% else %}
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Policy Number</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Premium Amount</th>
+                <th>Coverage Limit</th>
+                <th>Payment Freq</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in policies %}
+            <tr>
+                <td><strong>{{ p.policyNumber }}</strong><br>
+                </td>
+                <td>
+                    {{ p.firstName }} {{ p.lastName }}<br>
+                    <small class="text-muted">{{ p.customerEmail }}</small>
+                </small></td>
+                <td>
+                    {% if p.status == 'Active' and not p.isExpired %}
+                        <span class="badge bg-success">Active</span>
+                    {% elif p.isExpired %}
+                        <span class="badge bg-danger">Expired</span>
+                    {% else %}
+                        <span class="badge bg-warning">{{ p.status }}</span>
+                    {% endif %}
+                </small></td>
+                <td>{{ p.startDate[:10] if p.startDate else 'N/A' }}</small></td>
+                <td>{{ p.endDate[:10] if p.endDate else 'N/A' }}</small></td>
+                <td class="text-end">{{ "{:,.0f}".format(p.premiumAmount) }} MWK</small></td>
+                <td class="text-end">{{ "{:,.0f}".format(p.coverageLimits) }} MWK</small></td>
+                <td>{{ p.paymentFrequency }}</small></td>
+                <td>
+                    <a href="{{ url_for('policy_detail', policy_id=p.policyId) }}" class="btn btn-sm btn-primary">
+                        View
+                    </a>
+                </small></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div>
+        <span class="text-muted">
+            Showing {{ ((page-1) * page_size) + 1 }} -
+            {{ [page * page_size, total_policies]|min }} of {{ total_policies }} policies
+        </span>
+    </div>
+
+    <div>
+        <nav>
+            <ul class="pagination mb-0">
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('policies', page=1, page_size=page_size) }}">&laquo;</a>
+                </li>
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('policies', page=page-1, page_size=page_size) }}">Previous</a>
+                </li>
+
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                        <li class="page-item {% if page == p %}active{% endif %}">
+                            <a class="page-link" href="{{ url_for('policies', page=p, page_size=page_size) }}">{{ p }}</a>
+                        </li>
+                    {% elif p == page - 3 or p == page + 3 %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('policies', page=page+1, page_size=page_size) }}">Next</a>
+                </li>
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('policies', page=total_pages, page_size=page_size) }}">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div>
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                {{ page_size }} per page
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ url_for('policies', page=1, page_size=5) }}">5 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('policies', page=1, page_size=10) }}">10 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('policies', page=1, page_size=20) }}">20 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('policies', page=1, page_size=50) }}">50 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('policies', page=1, page_size=100) }}">100 per page</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

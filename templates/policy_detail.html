@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}Policy Details - MIS Portal{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('policies') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Policies
+    </a>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif policy %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+            <i class="fas fa-file-contract"></i> Policy Details
+        </h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <!-- Policy Information -->
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Policy Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Policy Number</th>
+                                <td><strong>{{ policy.policyNumber }}</strong></small></td>
+                            </tr>
+                            <tr>
+                                <th>Policy ID</th>
+                                <td><code>{{ policy.policyId }}</code></small></td>
+                            </tr>
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    {% if policy.status == 'Active' and not policy.isExpired %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% elif policy.isExpired %}
+                                        <span class="badge bg-danger">Expired</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">{{ policy.status }}</span>
+                                    {% endif %}
+                                    {% if policy.isActive %}
+                                        <span class="badge bg-info">Enabled</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Disabled</span>
+                                    {% endif %}
+                                </small></td>
+                            </tr>
+                            <tr>
+                                <th>Payment Frequency</th>
+                                <td>{{ policy.paymentFrequency }}</small></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Coverage Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Premium Amount</th>
+                                <td class="text-end"><strong>{{ "{:,.0f}".format(policy.premiumAmount) }} MWK</strong></small></td>
+                            </tr>
+                            <tr>
+                                <th>Coverage Limit</th>
+                                <td class="text-end">{{ "{:,.0f}".format(policy.coverageLimits) }} MWK</small></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer & Date Information -->
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Customer Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Customer Name</th>
+                                <td>{{ policy.firstName }} {{ policy.lastName }}</small></td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ policy.customerEmail }}</small></td>
+                            </tr>
+                            <tr>
+                                <th>Customer ID</th>
+                                <td><code>{{ policy.customerId }}</code></small></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Policy Dates</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 40%">Start Date</th>
+                                <td>{{ policy.startDate[:10] if policy.startDate else 'N/A' }}<br>
+                                    <small class="text-muted">{{ policy.startDate[11:19] if policy.startDate else '' }}</small>
+                                </small></td>
+                            </tr>
+                            <tr>
+                                <th>End Date</th>
+                                <td>{{ policy.endDate[:10] if policy.endDate else 'N/A' }}<br>
+                                    <small class="text-muted">{{ policy.endDate[11:19] if policy.endDate else '' }}</small>
+                                </small></td>
+                            </tr>
+                            <tr>
+                                <th>Created At</th>
+                                <td>{{ policy.createdAt[:10] if policy.createdAt else 'N/A' }}<br>
+                                    <small class="text-muted">{{ policy.createdAt[11:19] if policy.createdAt else '' }}</small>
+                                </small></td>
+                            </tr>
+                            <tr>
+                                <th>Last Updated</th>
+                                <td>{{ policy.updatedAt[:10] if policy.updatedAt else 'N/A' }}<br>
+                                    <small class="text-muted">{{ policy.updatedAt[11:19] if policy.updatedAt else '' }}</small>
+                                </small></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Information (if available) -->
+        {% if policy.productId %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Product Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 20%">Product ID</th>
+                                <td><code>{{ policy.productId }}</code></small></td>
+                            </tr>
+                            <tr>
+                                <th>Product Name</th>
+                                <td>
+                                    <code>{{ policy.productName }}</code>
+                                </small></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">Policy not found.</div>
+{% endif %}
+{% endblock %}

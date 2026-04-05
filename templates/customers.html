@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}Customers - MIS Portal{% endblock %}
+
+{% block content %}
+<h3>Customers</h3>
+
+{% if not customers %}
+    <div class="alert alert-info">No customers found.</div>
+{% else %}
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>Occupation</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in customers %}
+            <tr>
+                <td><code>{{ c.customerId[:8] }}...</code></td>
+                <td><strong>{{ c.fullName or c.firstName + ' ' + c.lastName }}</strong></td>
+                <td>{{ c.email }}</small></td>
+                <td>{{ c.phoneNumber or 'N/A' }}</small></td>
+                <td>{{ c.dob[:10] if c.dob else 'N/A' }}</small></td>
+                <td>{{ c.gender or 'N/A' }}</small></td>
+                <td>{{ c.occupation or 'N/A' }}</small></td>
+                <td>
+                    <span class="badge bg-success">Active</span>
+                </small></td>
+                <td>
+                    <a href="{{ url_for('customer_detail', customer_id=c.customerId) }}" class="btn btn-sm btn-primary">
+                        View
+                    </a>
+                </small></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div>
+        <span class="text-muted">
+            Showing {{ ((page-1) * page_size) + 1 }} -
+            {{ [page * page_size, total_customers]|min }} of {{ total_customers }} customers
+        </span>
+    </div>
+
+    <div>
+        <nav>
+            <ul class="pagination mb-0">
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('customers', page=1, page_size=page_size) }}">&laquo;</a>
+                </li>
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('customers', page=page-1, page_size=page_size) }}">Previous</a>
+                </li>
+
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                        <li class="page-item {% if page == p %}active{% endif %}">
+                            <a class="page-link" href="{{ url_for('customers', page=p, page_size=page_size) }}">{{ p }}</a>
+                        </li>
+                    {% elif p == page - 3 or p == page + 3 %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('customers', page=page+1, page_size=page_size) }}">Next</a>
+                </li>
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('customers', page=total_pages, page_size=page_size) }}">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div>
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                {{ page_size }} per page
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ url_for('customers', page=1, page_size=5) }}">5 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('customers', page=1, page_size=10) }}">10 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('customers', page=1, page_size=20) }}">20 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('customers', page=1, page_size=50) }}">50 per page</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('customers', page=1, page_size=100) }}">100 per page</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

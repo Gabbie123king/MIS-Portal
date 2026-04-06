@@ -149,6 +149,47 @@ def products():
     )
 
 
+@app.route("/add-product", methods=['GET', 'POST'])
+@login_required
+def add_product():
+    headers = {}
+    if 'token' in session:
+        headers['Authorization'] = f'Bearer {session["token"]}'
+
+    if request.method == 'GET':
+        return render_template("add_product.html")
+
+    elif request.method == 'POST':
+        product_data = {
+            "name": request.form.get('name'),
+            "type": request.form.get('type'),
+            "description": request.form.get('description'),
+            "targetAudience": request.form.get('targetAudience'),
+            "minAge": int(request.form.get('minAge')),
+            "maxAge": int(request.form.get('maxAge')),
+            "premiumType": request.form.get('premiumType'),
+            "premiumAmount": float(request.form.get('premiumAmount')),
+            "coverageLimits": float(request.form.get('coverageLimits')),
+        }
+        try:
+            response = requests.post(f"{API_URL}/product", json=product_data, headers=headers)
+
+            if response.status_code == 401:
+                flash('Your session has expired. Please login again.', 'warning')
+                return redirect(url_for('login'))
+
+            if response.status_code in [200, 201]:
+                flash('Product added successfully!', 'success')
+                return redirect(url_for('products'))
+            else:
+                flash(f'Error: Failed to add product', 'danger')
+
+        except Exception as e:
+            print(f"Error adding product: {e}")
+            flash(f'Error adding product: {str(e)}', 'danger')
+            return redirect(url_for('products'))
+
+
 @app.route("/product/<product_id>")
 @login_required
 def product_detail(product_id):
